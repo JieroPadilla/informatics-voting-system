@@ -1,6 +1,9 @@
 const express = require('express')
 const session = require('express-session');
+const mongoose = require('mongoose')
+const dotenv = require('dotenv')
 const app = express()
+dotenv.config();
 const bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: false }));
 
@@ -11,6 +14,20 @@ app.use(session({
 }));
 
 app.set('view engine', 'ejs')
+
+const MONGOURL = process.env.MONGO_URL
+mongoose.connect(MONGOURL).then(()=>{
+    console.log("Database was connected successfully.")
+})
+
+const accountSchema = new mongoose.Schema({
+    email:    { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    role:     { type: String, enum: ['voter', 'candidate', 'admin'], required: true },
+    voted:    { type: Boolean, default: false }
+})
+
+const Account = mongoose.model('Account', accountSchema, 'users')
 
 const accounts = {
     "voter@email.com":     { password: "voter1234",     role: "voter", voted: false },
@@ -26,8 +43,8 @@ app.get('/', (req, res) => {
 app.post('/', (req, res) => {
     const email = req.body.email;
     const password = req.body.password;
-    const account = accounts[email];
-      
+    const account = await Account.findOne({ email })
+
     if (!account) {
         return res.render("index", { warningtoast: 'Account does not exist.' })
     }
@@ -40,11 +57,22 @@ app.post('/', (req, res) => {
     res.redirect('/dashboard')
 })
 
+app.post('/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error(err);
+            res.status(500).send('Error logging out');
+        } else {
+            res.redirect('/')
+        }
+    });
+});
+
 app.get("/dashboard", (req, res) => {
     const account = accounts[req.session.email]
     
     if (!account) {
-        return res.redirect('/')
+        res.redirect('/')
     }
 
     if (account.role == "voter") {
