@@ -77,11 +77,6 @@ app.post('/signup', async (req, res) => {
     const pass = req.body.password;
     const passConfirm = req.body.passwordConfirm;
 
-    var data = {
-        "email":email,
-        "password":pass,
-    }
-
     if (!email && !pass) {
         return res.render("signUp", { warningtoast: 'Please fill in the form.' })
     }
