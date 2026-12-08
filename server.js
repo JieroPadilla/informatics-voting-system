@@ -1,46 +1,45 @@
 const express = require('express')
 const session = require('express-session');
 const mongoose = require('mongoose')
+const { MongoStore } = require('connect-mongo')
 const dotenv = require('dotenv')
+const bodyParser = require('body-parser');
+
 const app = express()
 dotenv.config();
-const bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: false }));
 
+const PORT = process.env.PORT
+const MONGOURL = process.env.MONGO_URL
+const SECRET = process.env.SESSION_SECRET
+
 app.use(session({
-    secret: 'gfg-key',
+    secret: SECRET,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    store: MongoStore.create({ mongoUrl: MONGOURL })
 }));
 
 app.set('view engine', 'ejs')
 
-const MONGOURL = process.env.MONGO_URL
 mongoose.connect(MONGOURL).then(()=>{
     console.log("Database was connected successfully.")
 })
 
 const accountSchema = new mongoose.Schema({
-    email:    { type: String, required: true, unique: true },
+    email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    role:     { type: String, enum: ['voter', 'candidate', 'admin'], required: true },
-    voted:    { type: Boolean, default: false }
+    role: { type: String, enum: ['voter', 'candidate', 'admin'], required: true },
+    voted: { type: Boolean, default: false }
 })
 
 const Account = mongoose.model('Account', accountSchema, 'users')
-
-const accounts = {
-    "voter@email.com":     { password: "voter1234",     role: "voter", voted: false },
-    "candidate@email.com": { password: "candidate1234", role: "candidate" },
-    "admin@email.com":     { password: "admin1234",     role: "admin" }
-}
-
 
 app.get('/', (req, res) => {
     res.render("index", { warningtoast: '' })
 })
 
-app.post('/', (req, res) => {
+app.post('/', async (req, res) => {
     const email = req.body.email;
     const password = req.body.password;
     const account = await Account.findOne({ email })
@@ -68,8 +67,8 @@ app.post('/logout', (req, res) => {
     });
 });
 
-app.get("/dashboard", (req, res) => {
-    const account = accounts[req.session.email]
+app.get("/dashboard", async (req, res) => {
+    const account = await Account.findOne({ email: req.session.email })
     
     if (!account) {
         res.redirect('/')
@@ -95,4 +94,4 @@ app.get("/dashboard/vote", (req, res) => {
     res.send("Vote")
 })
 
-app.listen(3000) 
+app.listen(PORT || 3000) 
