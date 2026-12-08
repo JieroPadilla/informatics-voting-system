@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <title>Informatics Voting System - Sign Up</title>
+  </head>
+  <body>
+    <header></header>
+    <main>
+        <h1>Sign Up</h1>
+        <%= warningtoast %>
+        <form action="/signup" method="post">
+          <label for="email">Email:</label><br>
+          <input type="text" name="email" placeholder="abc@email.com"><br>
+          <label for="password">Password:</label><br>
+          <input type="text" name="password" placeholder="Password"><br><br>
+          <label for="passwordConfirm">Confirm Password:</label><br>
+          <input type="text" name="passwordConfirm" placeholder="Password"><br><br>
+          <input type="submit" value="Submit">
+        </form> 
+    </main>
+    <footer></footer>
+  </body>
+</html>
