@@ -67,6 +67,10 @@ app.post('/logout', (req, res) => {
     });
 });
 
+app.post('/signup', (req, res) => {
+    res.send("Sign Up")
+})
+
 app.get("/dashboard", async (req, res) => {
     const account = await Account.findOne({ email: req.session.email })
     
