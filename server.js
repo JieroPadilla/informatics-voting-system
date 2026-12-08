@@ -7,6 +7,7 @@ const bodyParser = require('body-parser');
 
 const app = express()
 dotenv.config();
+app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
 const PORT = process.env.PORT
@@ -67,8 +68,38 @@ app.post('/logout', (req, res) => {
     });
 });
 
-app.post('/signup', (req, res) => {
-    res.send("Sign Up")
+app.get("/signup", (req, res) => {
+    return res.render("signUp", { warningtoast: '' })
+})
+
+app.post('/signup', async (req, res) => {
+    const email = req.body.email;
+    const pass = req.body.password;
+    const passConfirm = req.body.passwordConfirm;
+
+    var data = {
+        "email":email,
+        "password":pass,
+    }
+
+    if (!email && !password) {
+        return res.render("signUp", { warningtoast: 'Please fill in the form.' })
+    }
+
+    if (pass !== passConfirm) {
+        return res.render("signUp", { warningtoast: 'Passwords do not match, please try again.' })
+    }
+
+    try {
+        await Account.create({ email, password, role: 'voter' })
+        return res.render("signUpSuccess")
+    } catch (err) {
+        if (err.code === 11000) {
+            return res.render("signUp", { warningtoast: 'An account with this email already exists.' })
+        }
+        console.error(err)
+        return res.render("signUp", { warningtoast: 'Something went wrong, please try again.' })
+    }
 })
 
 app.get("/dashboard", async (req, res) => {
@@ -82,15 +113,15 @@ app.get("/dashboard", async (req, res) => {
         if (!account.voted) { 
             return res.render("voterDashboard", { votingStatus: 'You have not voted yet.'})
         }
-        res.render("voterDashboard", { votingStatus: 'You have already voted!'})
+        return res.render("voterDashboard", { votingStatus: 'You have already voted!'})
     }
 
     if (account.role == "candidate") {
-        res.render("candidateDashboard")
+        return res.render("candidateDashboard")
     }
 
     if (account.role == "admin") {
-        res.render("adminDashboard")
+        return res.render("adminDashboard")
     }
 })
 
