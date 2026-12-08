@@ -11,7 +11,7 @@
 *.bk*
 *.old*
 *.orig*
-*.swp*
+*.swp
 *.7z
 *.bz2
 *.gz
