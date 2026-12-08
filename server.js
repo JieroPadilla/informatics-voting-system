@@ -82,7 +82,7 @@ app.post('/signup', async (req, res) => {
         "password":pass,
     }
 
-    if (!email && !password) {
+    if (!email && !pass) {
         return res.render("signUp", { warningtoast: 'Please fill in the form.' })
     }
 
@@ -91,7 +91,7 @@ app.post('/signup', async (req, res) => {
     }
 
     try {
-        await Account.create({ email, password, role: 'voter' })
+        await Account.create({ email, pass, role: 'voter' })
         return res.render("signUpSuccess")
     } catch (err) {
         if (err.code === 11000) {
