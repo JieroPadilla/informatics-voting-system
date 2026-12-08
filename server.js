@@ -71,7 +71,7 @@ app.get("/dashboard", async (req, res) => {
     const account = await Account.findOne({ email: req.session.email })
     
     if (!account) {
-        res.redirect('/')
+        return res.redirect('/')
     }
 
     if (account.role == "voter") {
