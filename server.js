@@ -77,7 +77,7 @@ app.post('/signup', async (req, res) => {
     const pass = req.body.password;
     const passConfirm = req.body.passwordConfirm;
 
-    if (!email && !pass) {
+    if (!email || !pass) {
         return res.render("signUp", { warningtoast: 'Please fill in the form.' })
     }
 
@@ -86,7 +86,7 @@ app.post('/signup', async (req, res) => {
     }
 
     try {
-        await Account.create({ email, pass, role: 'voter' })
+        await Account.create({ email: email, password: pass, role: 'voter' })
         return res.render("signUpSuccess")
     } catch (err) {
         if (err.code === 11000) {
