@@ -8,17 +8,19 @@
   <body>
     <header></header>
     <main>
-        <h1>Sign Up</h1>
-        <div id="toast"><%= warningtoast %></div>
-        <form id="loginForm" action="/signup" method="post">
-          <label for="email">Email:</label><br>
-          <input type="text" name="email" placeholder="abc@email.com"><br>
-          <label for="password">Password:</label><br>
-          <input type="password" name="password" placeholder="Password"><br><br>
-          <label for="passwordConfirm">Confirm Password:</label><br>
-          <input type="password" name="passwordConfirm" placeholder="Password"><br><br>
-          <input id="loginButton" type="submit" value="Submit">
-        </form> 
+        <div id="loginForm">
+            <h1>Sign Up</h1>
+            <div id="toast"><%= warningtoast %></div>
+            <form action="/signup" method="post">
+                <label for="email">Email:</label><br>
+                <input type="text" name="email" placeholder="abc@email.com"><br>
+                <label for="password">Password:</label><br>
+                <input type="password" name="password" placeholder="Password"><br><br>
+                <label for="passwordConfirm">Confirm Password:</label><br>
+                <input type="password" name="passwordConfirm" placeholder="Password"><br><br>
+                <input id="loginButton" type="submit" value="Submit">
+            </form>
+        </div> 
     </main>
     <footer></footer>
   </body>
