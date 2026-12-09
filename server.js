@@ -23,6 +23,9 @@ app.use(session({
 
 app.set('view engine', 'ejs')
 
+var path = require('path');
+app.use(express.static(path.resolve('./public')));
+
 mongoose.connect(MONGOURL).then(()=>{
     console.log("Database was connected successfully.")
 })
