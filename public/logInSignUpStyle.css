@@ -1,0 +1,43 @@
+body  {
+    font-family: arial;
+    text-align: center;
+    background-image: url("/info-website-09-c806f731.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+h1 { color: dodgerblue; }
+form {
+    text-align: left;
+}
+#toast { color: red; }
+#loginForm {
+    text-align: center;
+    margin: auto;
+    background-color: white;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border: 1px solid black;
+    border-radius: 1em;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    padding-left: 3em;
+    padding-right: 3em;
+    display: inline-block;
+}
+#loginButton {
+    text-align: center;
+    font-size: 1em;
+    width: 100%;
+    color: white;
+    background-color: dodgerblue;
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 8px;
+}
